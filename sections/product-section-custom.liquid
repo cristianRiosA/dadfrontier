@@ -1,0 +1,189 @@
+<style>
+.product-section__main-wrap{
+  padding-top:{{section.settings.top-s}}px;
+  padding-bottom:{{section.settings.bot-s}}px;
+}
+.seciton-prd-con{
+  width:100%;
+  display:flex;
+  position:relative;
+}
+.image-section-prd{
+  width:60%;
+}
+.text-section-prd{
+  width:50%;
+  padding:57px 40px;
+  background:#1a1d23;
+  position: absolute;
+    right: 20px;
+    top: 60px;
+}
+.txt-hsectionprd h2{
+  margin: auto;
+  
+    color: #fff;
+    margin-bottom: 34px;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 500;
+    line-height: 24px;
+}
+.txt-csectionprd p{
+  color:white
+}
+.txt-csectionprd a{
+  color:#f37020;
+  text-decoration:none;
+}
+.txt-bscebtn{
+    height: 50px;
+    width: 240px;
+    border-radius: 2px;
+    background: #f37020;
+    border-radius: 2px;
+    color: #fff;
+    font-family: Oswald;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: .02em;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-transform: uppercase;
+  border:none;
+}
+.txt-bsectionprd a{
+  text-decoration:none;
+}
+.txt-bsectionprd{
+  margin-top:32px
+}
+.txt-bscebtn:hover{
+  cursor:pointer;
+  opacity:0.7;
+}
+.section-prd-h h2{
+  text-align: center;
+    color: #54595f;
+    font-family: 'emperasoft_vintage';
+    font-size: 34px;
+    margin-bottom: 50px;
+}
+@media screen and (max-width:1024px){
+  .seciton-prd-con{
+    display:flex;
+    flex-wrap:wrap;
+    
+  }
+.image-section-prd{
+  width: 100%;
+    
+}
+  .text-section-prd{
+    width:100%;
+   position: relative;
+    top: -4px;
+    left: 0px;
+  } 
+ .txt-bscebtn{
+   width:100%;
+ }
+.product-section__main-wrap{
+  padding-bottom:{{section.settings.top-s}}px;
+}
+}
+</style>
+<div class="product-section__main-wrap">
+ <div class="main-product-s page-w-cstm">
+   <div class="section-prd-h">
+     <h2>{{ section.settings.section-hprd }}</h2>
+   </div>
+   <div class="seciton-prd-con">
+     <div class="image-section-prd">
+       <img loading="lazy" src="{{ section.settings.prd-imgsec | img_url:"master" }}">
+     </div>
+     <div class="text-section-prd">
+       <div class="txt-hsectionprd">
+         <h2>{{ section.settings.text-hprd }}</h2>
+       </div>
+       <div class="txt-csectionprd">
+         {{ section.settings.txt-p }}
+       </div>
+       <div class="txt-bsectionprd">
+         <a href="{{ section.settings.btnlprd }}"><button class="txt-bscebtn">{{ section.settings.btntprd }}</button></a>
+       </div>
+     </div>
+   </div>
+ </div>
+</div>
+{% schema %}
+  {
+    "name": "Product Section Custom",
+    "settings": [
+      {
+        "type":"range",
+        "min":0,
+        "max":100,
+        "unit":"px",
+        "label":"Top Spacing",
+        "id":"top-s",
+        "default":36
+      },
+      {
+        "type":"range",
+        "min":0,
+        "max":200,
+        "unit":"px",
+        "label":"Bottom Spacing",
+        "step":2,
+        "id":"bot-s",
+        "default":36
+      },
+      {
+        "type":"text",
+         "label":"Add Heading",
+        "id":"section-hprd",
+        "default":"HEADING"
+      },
+      {
+        "type":"image_picker",
+        "label":"Add Image",
+        "id":"prd-imgsec"
+      },
+      {
+        "type":"text",
+        "label":"text-heading",
+        "id":"text-hprd"
+      },
+      {
+        "type":"richtext",
+        "label":"Add text content",
+        "id":"txt-p"
+      },
+      {
+        "type":"text",
+        "id":"btntprd",
+        "label":"Add Button text"
+      },
+      {
+        "type":"url",
+        "id":"btnlprd",
+        "label":"Add Button url"
+      }
+    ],
+    "presets":[
+      {
+     "name":"Product-section-custom",
+     "category":"home"
+      }
+    ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

@@ -1,0 +1,375 @@
+<div class="description-tabs-main">
+  <div class="des-tabs-wrapper">
+    
+    <ul class="tabs des-tabs-headings mobile-hidden" role="tablist">
+      <li class="description_tab tab-title" id="tab-title-description" role="tab" aria-controls="tab-description">
+        <a class="tab-btn active des-btn button"> Description </a>
+      </li>
+      <li
+        class="additional_information_tab tab-title"
+        id="tab-title-additional_information"
+        role="tab"
+        aria-controls="tab-additional_information"
+      >
+        <a class="tab-btn info-btn button"> Additional information </a>
+      </li>
+      <li
+        class="reviews_tab tab-title"
+        id="tab-reviews"
+        role="tab"
+        aria-controls="reviews"
+      >
+        <a class="tab-btn review-btn button"> Reviews </a>
+      </li>
+    </ul>
+    
+    <div
+      class="description-content panel"
+      id="tab-description-content"
+      role="tabpanel"
+    >
+     
+      <div class="accordion-inner-content">
+          {% if section.settings.description != blank %}
+          {{ section.settings.description }}
+          {% endif %}
+          {% if section.settings.description == blank %}
+          {{ product.description }}
+          <h3 class="coments-title">Comments</h3>
+          <p class="commentcount">
+            comments
+          </p>
+          {% endif %}
+      </div>
+    </div>
+
+    <div class="additional_information-content panel" id="tab-info-content" role="tabpanel">
+    
+      <div class="accordion-inner-content">
+        {% if section.settings.additional_information != blank %}
+          {{ section.settings.additional_information }}
+        {% endif %}
+  
+        {% if section.settings.additional_information == blank %}
+        <table>
+          <tbody>
+            <tr>
+              
+                  <th>Weight</th>
+                {% if  product.metafields.custom.weight != blank%}
+                  <td>{{ product.metafields.custom.weight }}</td>
+                {% else %}
+                  <td>N/A</td>
+                {% endif  %}
+            </tr>
+            <tr>
+              <th>Dimensions</th>
+              {% if product.metafields.custom.dimensions !=blank %}
+                  <td>{{ product.metafields.custom.dimensions }}</td>
+                 {% else %}
+                  <td>N/A</td>
+                {% endif  %}
+            </tr>
+            <tr>
+              <th>Color</th>
+              {% if  product.metafields.custom.colors != blank %}
+              <td>{{ product.metafields.custom.colors }}</td>
+               {% else %}
+                  <td>N/A</td>
+                {% endif  %}
+            </tr>
+          </tbody>
+        </table>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="reviews-content panel" id="reviews-content" role="tabpanel">
+    
+      <div class="accordion-inner-content">
+      <div id="looxReviews" data-product-id="{{product.id}}" class="loox-reviews-default"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% render 'product-meta' %}
+
+
+<style>
+  .description-tabs-main {
+    padding-top: {{section.settings.padding_top}}px;
+    padding-bottom: {{section.settings.padding_bottom}}px;
+  }
+  .des-tabs-wrapper {
+    max-width: 1170px;
+    display: flex;
+    margin: auto;
+    padding-top: 30px;
+    border-top: 1px solid #e5e5e5;
+  }
+  .desktop-hidden {
+    display: none;
+  }
+  .des-tabs-headings {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    width: unset;
+    text-align: left;
+    list-style: none;
+    padding-left: 0;
+    border-top: 1px solid #efefef;
+  }
+  .tab-title{
+    color: #1a1d23;
+    padding: 24px 0 24px 0px;
+    font-size: 16px;
+    text-transform: uppercase;
+    font-family: 'emperasoft_vintage';
+  }
+  .tab-title .tab-btn {
+    text-decoration: none;
+    letter-spacing: 1px;
+    padding: 0px;
+    border: none;
+    display: flex;
+    align-items: flex-start;
+  }
+  .tab-title .tab-btn:before{
+    content: '';
+    background: url('https://forged4x4.com/wp-content/themes/shoptimizer/assets/images/icon-heading-mark.png');
+    background-size: contain;
+    width: 16px;
+    height: 15px;
+    display: none;
+    margin-right: 5px;
+  }
+  .panel{
+    float: none;
+    max-width: 960px;
+    margin-right: auto;
+    margin-left: auto;
+    padding-top: 30px;
+    width: 64%;
+    margin-top: 0;
+    padding-left: 42px;
+  } 
+  .additional_information-content {
+    display: none;
+  }
+  .description-content {
+    display: block;
+  }
+  .reviews-content {
+    display: none;
+  }
+  .description-content ul {
+    margin: 0 0 1.41575em 0px;
+    padding-left: 18px;
+  }
+  .description-content ul li {
+    margin-bottom: 3px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0px;
+    color: #222;
+    line-height: 1.6;
+  }
+  .coments-title {
+    font-size: 24px;
+    font-family: 'emperasoft_vintage';
+  }
+  .commentcount {
+    margin-bottom: 3px;
+    font-family: 'Open Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0px;
+    color: #222;
+    line-height: 1.618;
+    padding-left: 4px;
+  }
+  .additional_information-content tr {
+    background-color: transparent;
+  }
+  .additional_information-content tr th, td {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0px;
+    color: #222;
+    text-align: left;
+    padding: 6px 22px 6px 0px;
+  }
+  .additional_information-content tr:first-child th {
+    padding-top: 0px;
+  }
+  .additional_information-content tr:first-child td {
+    padding-top: 0px;
+  }
+  .reviews_tab .tab-btn span {
+    text-align: center;
+    font-size: 10px;
+    border-radius: 50%;
+    color: #fff;
+    height: 20px;
+    width: 20px;
+    line-height: 20px;
+    display: inline-block;
+    margin-left: 4px;
+    background-color: #ef5600;
+    font-weight: 700;
+  }
+  .reviews-content {
+    font-family: 'Open Sans', sans-serif;
+    font-size: 16px;
+    font-weight: 400;
+    letter-spacing: 0px;
+    color: #222;
+    line-height: 1.6;
+  }
+  .reviews-content p {
+    margin: 0px;
+
+  }
+  .tab-btn.active::before {
+    display: block;
+  }
+
+  @media screen and (max-width: 767px) {
+    .mobile-hidden {
+      display: none;
+    }
+    .desktop-hidden {
+      display: block;
+    }
+    .accordion-title {
+      font-size: 22px;
+      font-family: 'emperasoft_vintage';
+      margin: 0;
+    }
+    .accordion-title::before {
+       content: '';
+        background: url('https://forged4x4.com/wp-content/themes/shoptimizer/assets/images/icon-heading-mark.png');
+        background-size: contain;
+        width: 16px;
+        height: 15px;
+        display: none;
+        margin-right: 5px;
+    }
+    .additional_information-content {
+      display: block;
+    }
+    .description-content {
+      display: block;
+    }
+    .reviews-content {
+      display: block;
+    }
+    .panel{
+      float: none;
+      max-width: 960px;
+      width: 100%;
+      margin: 0;
+      padding: 16px;
+    } 
+    .des-tabs-wrapper{
+      flex-direction: column;
+    }
+    .accordion-inner-content {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const desBtn = document.getElementById("tab-title-description");
+  const infoBtn = document.getElementById("tab-title-additional_information");
+  const infoContent = document.getElementById("tab-info-content");
+  const desContent = document.getElementById("tab-description-content");
+  const reviewsBtn = document.getElementById("tab-reviews");
+  const reviewsContent = document.getElementById("reviews-content");
+  const tabBtn = document.querySelector(".tab-btn");
+
+  desBtn.addEventListener("click", function(){
+    infoContent.style.display = "none";
+    desContent.style.display = "block";
+    reviewsContent.style.display = "none";
+    document.querySelector('.info-btn').classList.remove("active");
+    document.querySelector('.review-btn').classList.remove("active");
+    document.querySelector('.des-btn').classList.add("active");
+
+
+    console.log("description button clicked");
+  });
+  infoBtn.addEventListener("click", function(){
+    infoContent.style.display = "block";
+    desContent.style.display = "none";
+    reviewsContent.style.display = "none";
+    document.querySelector('.des-btn').classList.remove("active");
+    document.querySelector('.review-btn').classList.remove("active");
+    document.querySelector('.info-btn').classList.add("active");
+    console.log("info button clicked");
+  });
+  reviewsBtn.addEventListener("click", function(){
+    infoContent.style.display = "none";
+    desContent.style.display = "none";
+    reviewsContent.style.display = "block";
+
+    document.querySelector('.des-btn').classList.remove("active");
+    document.querySelector('.info-btn').classList.remove("active");
+    document.querySelector('.review-btn').classList.add("active");
+    console.log("reviews button clicked");
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Description Tabs",
+  "settings": [
+       {
+        "type": "range",
+        "id": "padding_top",
+        "min": 0,
+        "max": 80,
+        "step": 2,
+        "unit": "px",
+        "label": "Padding Top",
+        "default": 0
+      },
+      {
+        "type": "range",
+        "id": "padding_bottom",
+        "min": 0,
+        "max": 80,
+        "step": 2,
+        "unit": "px",
+        "label": "Padding Bottom",
+        "default": 0
+      },
+      {
+        "type": "richtext",
+        "id": "description",
+        "label": "Description"
+      },
+      {
+        "type": "richtext",
+        "id": "additional_information",
+        "label": "Additional Informaition"
+      }
+  ],
+  "presets": [
+    {
+      "name": "Description Tabs Section"
+    }
+  ]
+}
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

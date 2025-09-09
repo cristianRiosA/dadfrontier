@@ -1,0 +1,170 @@
+<style>
+.container-fluid-main.main-banner--{{ section.id }}{
+  width:100%;
+  padding-top:{{section.settings.top-s}}px;
+  padding-bottom:{{section.settings.bot-s}}px;
+} 
+.page-w-cstm{
+  max-width:1180px;
+  margin:0px auto;
+}
+.banner-btn-m {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 15px;
+}
+img.bnrimg {
+    width: 100%;
+}
+.bnr__btn__main{
+  height: 50px;
+    width: 240px;
+    border-radius: 2px;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: .02em;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-transform: uppercase;
+      border: none;
+     font-family: 'Oswald', sans-serif;
+}
+.bnrbtn a{
+  text-decoration:none;
+}
+.bnr__btn__main:hover{
+  cursor:pointer;
+  opacity:0.7;
+}
+.banner-main-mobile{
+  display:none;
+}
+@media screen and (max-width:1020px){
+.banner-main-mobile{
+  display:block;
+}
+.banner-main-desktop{
+  display:none;
+}
+.container-fluid-main.main-banner--{{ section.id }}{
+  padding:0px;
+}
+}
+</style>
+<section class="main-banner main-banner--{{ section.id }} container-fluid-main">
+  <div class="main-banner-wrap page-w-cstm">
+    <div class="banner-main">
+    <div class="banner-hero-image-main">
+      
+    <a loading="eager" href="https://thedadfrontier.com/collections/all" ><div class="banner-main-desktop">
+         {% if  section.settings.banner-img-d  != blank%}
+          <img  src="{{ section.settings.banner-img-d | img_url:"1200x400"}}" class="bnrimg" alt="{{ image.alt }}">
+         {% else %}
+          {{ 'lifestyle-2' | placeholder_svg_tag }}
+         {% endif %}
+     </div>
+  
+     <div class="banner-main-mobile">
+       {% if  section.settings.banner-img-m != blank%}
+           <img loading="eager" src="{{ section.settings.banner-img-m | img_url:"838x1000"}}" class="bnrimg" alt="{{ image.alt }}">
+        {% else %}
+          {{ 'lifestyle-2' | placeholder_svg_tag }}
+         {% endif %}
+     </div>
+    </a>
+    </div>
+      
+    <div class="banner-btn-m">
+      {% for block in section.blocks %}
+      <div class="bnrbtn">
+       <a href="{{ block.settings.bnrbtnl }}" ><button class="bnr__btn__main" style="color:{{ block.settings.btntcol }};background:{{ block.settings.btnbcol }}">
+          {{ block.settings.btnt }}
+        </button></a>
+      </div>
+      {% endfor %}
+    </div>
+      
+    </div>
+  </div>
+</section>
+{% schema %}
+  {
+    "name": "Banner-main",
+    "settings": [
+      {
+        "type":"range",
+        "min":0,
+        "max":100,
+        "unit":"px",
+        "label":"Top Spacing",
+        "id":"top-s",
+        "default":36
+      },
+      {
+        "type":"range",
+        "min":0,
+        "max":100,
+        "unit":"px",
+        "label":"Bottom Spacing",
+        "id":"bot-s",
+        "default":36
+      },
+      
+      {
+        "type":"image_picker",
+        "label":"Add Image Desktop",
+        "id":"banner-img-d"
+      },
+      {
+        "type":"image_picker",
+        "label":"Add Image Mobile",
+        "id":"banner-img-m"
+      }
+    ],
+    "blocks":[
+      {
+        "type":"button",
+        "limit":2,
+        "name":"Button",
+        "settings":[
+          {
+            "type":"text",
+            "label":"button-text",
+            "default":"sampel text",
+            "id":"btnt"
+          },
+          {
+            "type":"url",
+            "label":"Add Button URL",
+            "id":"bnrbtnl"
+          },
+          {
+            "type":"color",
+            "label":"text color",
+            "id":"btntcol"
+          },
+          {
+            "type":"color",
+            "label":"background color",
+            "id":"btnbcol"
+          }
+        ]
+      }
+    ],
+    "presets":[{
+      "name":"Banner-Main",
+      "category":"home-page"
+    }]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

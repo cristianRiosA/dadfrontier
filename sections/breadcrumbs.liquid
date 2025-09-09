@@ -1,0 +1,66 @@
+<style>
+.brdc-allt{
+  font-size:14px;
+  opacity:0.7;
+}
+.orgnbrdt{
+  color:#f37020;
+}
+.brdc-allt:last-child{
+  opacity:1;
+}
+.breadcrumbs--default {
+    padding: 1.1rem 0.5rem;
+}
+</style>
+<div class="breadcrumbs__wrapper ">
+{% unless template == 'index' or settings.breadcrumbs == false %}
+<nav class="breadcrumb breadcrumbs--default inherit page-w-cstm" role="navigation" aria-label="breadcrumbs">
+  <a class="brdc-allt" href="/{% unless request.locale.primary %}{{ request.locale.root_url }}{% endunless %}" title="{{'navigation.breadcrumbs.home' | t}}">{{'navigation.breadcrumbs.home' | t}}</a>
+  {% if template contains 'page' %}
+    <span aria-hidden="true" class="orgnbrdt">/</span>
+    <span class="brdc-allt">{{ page.title }}</span>
+  {% elsif template == 'list-collections' %}
+    <span aria-hidden="true" class="orgnbrdt">/</span>
+    <span class="brdc-allt">{{'navigation.breadcrumbs.collections' | t}}</span>
+  {% elsif template == 'cart' %}
+    <span aria-hidden="true" class="orgnbrdt">/</span>
+    <span class="brdc-allt">{{'navigation.breadcrumbs.cart' | t}}</span>
+  {% elsif template contains 'product' %}
+    {% if collection.url %}
+      <span aria-hidden="true" class="orgnbrdt">/</span>
+      <span class="brdc-allt">{{ collection.title | link_to: collection.url }}</span>
+    {% endif %}
+    <span aria-hidden="true" class="orgnbrdt">/</span>
+    <span class="brdc-allt lst">{{ product.title }}</span>
+  {% elsif template contains 'collection' and collection.handle %}
+    <span aria-hidden="true" class="orgnbrdt">/</span>
+    {% if current_tags %}
+      {% capture url %}/collections/{{ collection.handle }}{% endcapture %}
+      {{ collection.title | link_to: url }}
+      <span aria-hidden="true" class="orgnbrdt">/</span>
+      <span>{{ current_tags | join: " + " }}</span>
+    {% else %}
+      <span class="brdc-allt">{{ collection.title }}</span>
+    {% endif %}
+  {% elsif template == 'blog' %}
+    <span aria-hidden="true" class="orgnbrdt">/</span>
+    {% if current_tags %}
+      {{ blog.title | link_to: blog.url }}
+      <span aria-hidden="true" class="orgnbrdt">/</span>
+      <span>{{ current_tags | join: " + " }}</span>
+    {% else %}
+    <span class="brdc-allt">{{ blog.title }}</span>
+    {% endif %}
+  {% elsif template == 'article' %}
+    <span aria-hidden="true" class="orgnbrdt">/</span>
+    {{ blog.title | link_to: blog.url }}
+    <span aria-hidden="true" class="orgnbrdt">/</span>
+    <span class="brdc-allt">{{ article.title }}</span>
+  {% else %}
+   <span aria-hidden="true" class="orgnbrdt">/</span>
+   <span class="brdc-allt">{{ page_title }}</span>
+  {% endif %}
+</nav>
+{% endunless %}
+</div>

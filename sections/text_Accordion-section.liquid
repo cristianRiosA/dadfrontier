@@ -1,0 +1,382 @@
+<style>
+.text-accordion-section-main{
+  padding-top:{{section.settings.top-s}}px;
+  padding-bottom:{{section.settings.bot-s}}px;
+}
+.text-accordion-section-wrap{
+  display:flex;
+}
+.text-section{
+  width:50%;
+}
+.accordion-section{
+ width: 50%;
+  background: #d9d9d940;
+  padding: 40px 60px;
+}
+.text-section {
+    background: url("https://cdn.shopify.com/s/files/1/0819/6246/7627/files/vector4.svg?v=1695324400") no-repeat center center,linear-gradient(161.35deg,#1A1D23 38.5%,rgb(26 29 35) 87.38%);
+    background-size: cover;
+    display: flex;
+    justify-content: end;
+    padding: 50px 20px;
+    align-items: center;
+}
+.content-main-text {
+    max-width: 600px;
+}
+.content-htxt {
+    color: white;
+    font-size: 62px;
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: 0;
+    text-align: left;
+    color: #fff;
+    font-family: 'emperasoft_vintage';
+    margin: 0px;
+}
+.orangetxth{
+ color:#f37020;
+  text-decoration:underline;
+  text-underline-offset:12px;
+}
+.content-text-p p{
+  font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+  margin: 0px;
+    color: white;
+  max-width:400px;
+}
+.content-text-p a{
+  color:#f37020;
+  font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+  margin: 0px;
+    color: white;
+  
+}
+  .content-txt-h {
+    margin-bottom: 20px;
+}
+  .content-text-p {
+    margin-bottom: 20px;
+}
+button.acctbtn {
+    height: 50px;
+    width: 240px;
+    border-radius: 2px;
+    background: #f37020;
+    border-radius: 2px;
+    color: #fff;
+   font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: .02em;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-transform: uppercase;
+    border: none;
+}
+.content-txt-btn a{
+  text-decoration:none;
+}
+button.acctbtn:hover{
+opacity:0.7;  
+  cursor:pointer;
+}
+.accordion-sec-inner{
+   max-width: 520px;
+   width:100%;
+}
+.accordion-section{
+  display:flex;
+  justify-content:start;
+ 
+}
+.accordion-sect-head{
+  font-family: 'Oswald', sans-serif;
+  font-size: 24px;
+    color: black;
+    font-weight: 400;
+}
+
+
+
+.accordion {
+  
+  max-width: 1000px;
+  
+}
+
+.accordion-item {
+ 
+  color: #111;
+  border-bottom: 1px solid #00000033;
+ 
+}
+
+.accordion-item-header {
+ 
+  min-height: 3.5rem;
+  line-height: 1.25rem;
+
+  display: flex;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+}
+
+.accordion-item-header::before {
+  content: "\002B";
+  font-size: 2rem;
+  position: absolute;
+  left:0px;
+}
+
+.accordion-item-header.active::before {
+  content: "\2212";
+  font-size:2rem;
+}
+
+.accordion-item-body {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.2s ease-out;
+}
+
+.accordion-item-body-content {
+  
+  line-height: 1.5rem;
+  
+}
+.accorh{
+  margin-left:40px;
+  font-weight:bold;
+}
+.accordion-item-header.active{
+color:#f37020;
+}
+.accordion-item-header.active .accorh{
+  color:#f37020;
+}
+.accordion-sec-cont {
+    margin-top: 10px;
+}
+@media screen and (max-width:1000px){
+.text-accordion-section-wrap {
+    
+    flex-wrap: wrap;
+}
+  .text-section {
+    width: 100%;
+}
+.accordion-section {
+    width: 100%;
+}
+.text-section{
+  justify-content:center;
+}
+.content-text-p p{
+  text-align:center;
+  max-width:unset;
+  
+}
+.content-htxt{
+  text-align:center;
+}
+.content-txt-btn a{
+  text-algin:center;
+}
+  .content-txt-btn {
+    display: flex;
+    justify-content: center;
+}
+  .accordion-sec-inner{
+    max-width:unset;
+  }
+}
+@media screen and (max-width:450px){
+.content-htxt {
+  font-size:36px;
+}  
+.accordion-section{
+  padding:40px 25px;
+}
+.orangetxth{
+  text-underline-offset:5px;
+}
+}
+</style>
+<div class="text-accordion-section-main">
+  <div class="text-accordion-section-wrap">
+    <div class="text-section">
+     <div class="content-main-text">
+       <div class="content-txt-h">
+         <h2 class="content-htxt">{{ section.settings.White-h-acc }} <span class="orangetxth">{{ section.settings.orange-h-acc }}</span></h2>
+       </div>
+       <div class="content-text-p">
+         {{ section.settings.text-c }}
+       </div>
+       <div class="content-txt-btn">
+        <a href="{{ section.settings.btnltext }}" ><button class="acctbtn">{{ section.settings.btnttext }}</button></a>
+       </div>
+     </div>
+    </div>
+    <div class="accordion-section">
+      <div class="accordion-sec-inner">
+      <div class="accordion-sect-head">
+        {{ section.settings.accordh }}
+      </div>
+        <div class="accordion-sec-cont">
+
+
+
+{% for block in section.blocks %}
+<div class="accor">
+<div class="accordion">
+  <div class="accordion-item">
+    <div class="accordion-item-header">
+     <span class="accorh"> {{ block.settings.acc-h }}</span>
+    </div>
+    <div class="accordion-item-body">
+      <div class="accordion-item-body-content">
+        {{ block.settings.acc-t }}
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+{% endfor %}
+          
+
+
+
+
+
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}
+  {
+    "name": "text-accordion-section",
+    "settings": [
+      {
+        "type":"range",
+        "min":0,
+        "max":100,
+        "unit":"px",
+        "label":"Top Spacing",
+        "id":"top-s",
+        "default":36
+      },
+      {
+        "type":"range",
+        "min":0,
+        "max":100,
+        "unit":"px",
+        "label":"Bottom Spacing",
+        "id":"bot-s",
+        "default":36
+      },
+      {
+      "type":"text",
+        "label":"White Heading text",
+        "id":"White-h-acc"
+      },
+      {
+      "type":"text",
+        "label":"Orange Heading text",
+        "id":"orange-h-acc"
+      },
+      {
+        "type":"richtext",
+        "label":"Add content",
+        "id":"text-c"
+      },
+      {
+        "type":"text",
+        "label":"Add Button text",
+        "id":"btnttext"
+      },
+      {
+        "type":"url",
+        "label":"Add Button Link",
+        "id":"btnltext"
+      },
+       {
+        "type":"text",
+        "label":"Accordion section h",
+        "id":"accordh"
+      }
+    ],
+    "blocks":[
+      {
+        "type":"Accordion",
+        "name":"Accordion",
+        "settings":[
+          {
+            "type":"text",
+            "label":"heading",
+            "id":"acc-h",
+            "default":"Accordion Heading"
+          },
+          {
+            "type":"richtext",
+            "label":"Add text",
+            "id":"acc-t",
+            "default":"<p>inside content</p>"
+          }
+        ]
+      }
+      
+    ],
+    "presets":[
+      {
+        "name":"text-accordion-section",
+        "category":"home"
+      }
+    ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}
+<script>
+  const accordionItemHeaders = document.querySelectorAll(".accordion-item-header");
+
+accordionItemHeaders.forEach(accordionItemHeader => {
+   accordionItemHeader.addEventListener("click", event => {
+    
+    
+    
+    const currentlyActiveAccordionItemHeader = document.querySelector(".accordion-item-header.active");
+    if(currentlyActiveAccordionItemHeader && currentlyActiveAccordionItemHeader!==accordionItemHeader) {
+       currentlyActiveAccordionItemHeader.classList.toggle("active");
+       currentlyActiveAccordionItemHeader.nextElementSibling.style.maxHeight = 0;
+     }
+
+     accordionItemHeader.classList.toggle("active");
+     const accordionItemBody = accordionItemHeader.nextElementSibling;
+     if(accordionItemHeader.classList.contains("active")) {
+      accordionItemBody.style.maxHeight = accordionItemBody.scrollHeight + "px";
+     }
+     else {
+       accordionItemBody.style.maxHeight = 0;
+     }
+    
+   });
+});
+</script>

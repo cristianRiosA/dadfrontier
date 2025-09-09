@@ -1,0 +1,50 @@
+<div class="product-meta">
+  {% if product.selected_or_first_available_variant != blank %}
+    <span class="sku_wrapper">SKU: <span class="sku">{{ product.selected_or_first_available_variant.sku }}</span></span>
+  {% endif %}
+  {% if product.collections != blank %}
+    <span class="categorised_as">
+      Categories: 
+      <span class="categories">
+        {% for collection in product.collections %}
+          <a>{{ collection.title }}</a>
+          {% unless forloop.last %}, {% endunless %}
+        {% endfor %}
+      </span>
+    </span>
+  {% endif %}
+
+  {% if product.tags != blank %}
+    <span class="tagged_as">
+      Tags: 
+        <span class="tags">
+          {% for tag in product.tags %}
+            <a>{{ tag }}</a>
+            {% unless forloop.last %}, {% endunless %}
+          {% endfor %}
+        </span>
+    </span>
+  {% endif %}
+</div>
+
+<style>
+  .product-meta {
+    clear: both;
+    position: relative;
+    padding-top: 18px;
+    padding-bottom: 18px;
+    border-top: 1px solid rgba(0,0,0,.05);
+    border-bottom: 1px solid rgba(0,0,0,.05);
+    font-size: 14px;
+    text-align: center;
+    font-family: 'Open Sans', sans-serif;
+  }
+  .sku_wrapper, .categorised_as, .tagged_as {
+    display: inline;
+    margin: 0 8px;
+    color: #111;
+  }
+  .sku_wrapper span, .categorised_as a, .tagged_as a{
+    color: #999;
+  }
+</style>

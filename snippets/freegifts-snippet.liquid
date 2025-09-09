@@ -1,0 +1,15 @@
+<style>
+  #bogos-bundle-quantity-break-view {
+    display: none;
+  }
+</style>
+<script>
+  document.addEventListener("bogos:quantity-break-render", async () => {
+    setTimeout(() => {
+      document.querySelectorAll("#bogos-bundle-quantity-break-view").forEach((item) => {
+        console.log(item)
+        item.style.display = "block";
+      });
+    }, 1000)
+  })
+</script>

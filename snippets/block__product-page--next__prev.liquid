@@ -1,0 +1,96 @@
+<style>
+.navnxtprv .product__page--nav {
+  position:relative;
+  top:0px;
+  background: transparent;
+  box-shadow: none;
+  opacity:0.6;
+  transform:unset;
+  padding:3px;
+  
+  
+}
+  .navnxtprv {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.prvbt svg{
+  
+    transform: rotate(180deg);
+
+}
+.navnxtprv .product__page--nav:hover{
+  opacity:1;
+  padding-top:3px;
+}
+  .txt-imgc {
+   position: absolute;
+    height: auto;
+    width: 120px;
+    top: 37px;
+    background: white;
+    text-align: center;
+    color: black;
+    padding: 8px 0px;
+    display:none;
+    box-shadow: 1px 1px 6px 5px #0000001a;
+}
+.product__page--nav:hover .txt-imgc{
+  display:block;
+}
+.pricprv {
+    margin-top: 3px;
+    opacity: 0.5;
+}
+.titprv{
+  padding:0px 8px;
+}
+@media screen and (max-width:1076px){
+   .txt-imgc {
+   
+    top: 37px;
+     left:-56px;
+     
+}
+}
+</style>
+{% if collection.previous_product != nil %}
+<a class="product__page--nav product__page--prev" href="{{collection.previous_product.url}}">
+ <div class="txt-imgc">
+  <div class="nex-prv-img">
+{% render 'image', src: collection.previous_product.featured_image.src %}
+  </div>
+   <div class="titprv">
+     {{ collection.previous_product.title }}
+   </div>
+   <div class="pricprv">
+  {{ collection.previous_product.price | money }}
+   </div>
+ </div>
+  <span class="prvbt">{% render 'arrow-n-picon' %}</span>
+  {% comment %}
+<span>{{'general.buttons.product_page_previous' | t}}</span>
+  {% endcomment %}
+</a>
+{% endif %}
+
+{% if collection.next_product != nil %}
+<a class="product__page--nav product__page--next" href="{{collection.next_product.url}}">
+   <div class="txt-imgc">
+  <div class="nex-prv-img">
+{% render 'image', src: collection.next_product.featured_image.src %}
+  </div>
+     <div class="titprv">
+     {{ collection.next_product.title }}
+   </div>
+   <div class="pricprv">
+  {{ collection.next_product.price | money }}
+   </div>
+   </div>
+   <span class="nxtbt">{% render 'arrow-n-picon' %}</span>
+  {% comment %}
+<span>{{'general.buttons.product_page_next' | t}}</span>
+  {% endcomment %}
+</a>
+{% endif %}

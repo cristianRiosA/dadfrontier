@@ -1,0 +1,183 @@
+<style>
+.text-image-background-main{
+  width:100%;
+  padding-top:{{section.settings.top-s}}px;
+  padding-bottom:{{section.settings.bot-s}}px;
+  background: url("https://cdn.shopify.com/s/files/1/0819/6246/7627/files/vector4.svg?v=1695324400") no-repeat center center,linear-gradient(180deg,#1A1D23FF 38.5%,#c9cbce00 87.38%);
+    background-size: cover;
+}
+
+.txt-bgimg p{
+  margin:0px;
+  font-family: 'emperasoft_vintage';
+  font-weight: 500;
+  font-size: 38px;
+  color:white;
+  text-align:center;
+  text-transform:uppercase;
+}
+.txt-bgimg{
+  max-width:800px;
+  margin:0 auto;
+  margin-top:20px;
+  margin-bottom:30px;
+}
+.inner-img-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    position: absolute;
+    top: 35%;
+    width: 100%;
+}
+.image_t p{
+  margin:0px;
+    text-transform: uppercase;
+    font-family: 'Oswald', sans-serif;
+    line-height: 1.5;
+    font-size: 65px;
+    font-weight: 600;
+    color: #fff;
+    text-shadow: 2px 3px 4px rgb(0 0 0/30%);
+}
+.img_t_btn .imgbtn-m{
+  width: 400px;
+    max-width: 100%;
+     height: 50px;
+    border-radius: 2px;
+    background: #f37020;
+    color: #fff;
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: .02em;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-transform: uppercase;
+  border:none;
+}
+.img_t_btn a{
+  text-decoration:none;
+  
+}
+.img_t_btn .imgbtn-m:hover{
+  opacity:0.7;
+  cursor:pointer;
+}
+.bg-img-main {
+    position: relative;
+}
+.bg-img img{
+  border-bottom:20px solid #f37020;
+}
+@media screen and (max-width:800px){
+.image_t p{
+  font-size:43px;
+}
+.img_t_btn .imgbtn-m {
+  width:300px;
+}
+}
+@media screen and (max-width:400px){
+.image_t p{
+  font-size:34px;
+}
+.txt-bgimg p{
+  font-size:34px;
+}
+}
+</style>
+<div class="text-image-background-main text-image-backgrond--{{ section.id }}">
+<div class="page-w-cstm bg-img-t-wrap">
+  <div class="bg-img-t-main">
+    <div class="bgimgt--text-main">
+      <div class="txt-bgimg">
+        {{ section.settings.secbgimg-h }}
+      </div>
+    </div>
+    <div class="bg-img-main">
+      <div class="bg-img">
+        <img loading="lazy" src="{{ section.settings.secbgimg | img_url:"master"}}">
+      </div>
+      <div class="inner-img-content">
+        <div class="image_t">
+          {{ section.settings.secbgimg-inner-h }}
+        </div>
+        {% if section.settings.btnl-sec != blank %}
+        <div class="img_t_btn">
+          <a href="{{ section.settings.btnl-sec }}"><button class="imgbtn-m">{{ section.settings.btnt-sec }}</button></a>
+        </div>
+          {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+{% schema %}
+  {
+    "name": "text-image-background",
+    "settings": [
+       {
+        "type":"range",
+        "min":0,
+        "max":100,
+        "unit":"px",
+        "label":"Top Spacing",
+        "id":"top-s",
+        "default":36
+      },
+      {
+        "type":"range",
+        "min":0,
+        "max":100,
+        "unit":"px",
+        "label":"Bottom Spacing",
+        "id":"bot-s",
+        "default":36
+      },
+      {
+        "type":"richtext",
+        "label":"Add Section Heading",
+        "id":"secbgimg-h"
+      },
+      {
+        "type":"image_picker",
+        "label":"Add image",
+        "id":"secbgimg"
+      },
+      {
+        "type":"richtext",
+        "label":"Add Inner Heading",
+        "id":"secbgimg-inner-h"
+      },
+      {
+        "type":"text",
+        "label":"Add button text",
+        "id":"btnt-sec"
+      },
+      {
+        "type":"url",
+        "label":"Add button link",
+        "id":"btnl-sec"
+      }
+      
+    ],
+    "presets":[
+      {
+        "name":"Text-Image-background",
+        "category":"homepage"
+      }
+    ]
+    
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

@@ -1,0 +1,154 @@
+<style>
+.two-text--{{ section.id }}{
+  width:100%;
+  padding-top:{{section.settings.top-s}}px;
+  padding-bottom:{{section.settings.bot-s}}px;
+}
+.text__main-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap:70px;
+}
+
+.text-lft p {
+    margin: 0px;
+    font-size: 20px;
+    text-transform: uppercase;
+    color: black;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 500;
+    line-height: 25px;
+}
+.text-rit p{
+   margin: 0px;
+    font-size: 20px;
+    text-transform: uppercase;
+    color: black;
+    font-family: 'Oswald', sans-serif;
+    font-weight: 500;
+    line-height: 25px;
+}
+.text-lft a{
+  text-decoration:none;
+  color:#f37020;
+}
+.text-rit a{
+  text-decoration:none;
+  color:#f37020;
+}
+.text-left-main{
+  max-width:360px;
+}
+.text-right-main{
+  max-width:360px;
+}
+.text__main-wrap {
+    padding:60px 0px;
+  position:relative;
+ background:url("https://cdn.shopify.com/s/files/1/0819/6246/7627/files/tier-mark.svg?v=1695321396");
+     background-repeat: no-repeat;
+    background-position-y: bottom;
+}
+.img-t-wrap img{
+  width:100%;
+}
+@media screen and (max-width:900px){
+.text__main-wrap{
+  flex-wrap:wrap;
+  gap:20px;
+  
+}
+.text-left-main{
+  width:80%
+}
+.text-right-main{
+  width:80%
+}
+.text-left-main{
+  max-width:unset;
+}
+.text-right-main{
+  max-width:unset;
+}
+}
+</style>
+<div class="two-text-image_main two-text--{{ section.id }}">
+  <div class="image-text-wrap">
+    <div class="image___text-main">
+      <div class="text__main-wrap">
+        <div class="text-left-main">
+          <div class="text-lft">
+            {{ section.settings.lefttimg }}
+          </div>
+        </div>
+        <div class="text-right-main">
+          <div class="text-rit">
+            {{ section.settings.righttimg }}
+          </div>
+        </div>
+      </div>
+      <div class=" page-w-cstm text__image--wrap">
+        <div class="img-t-wrap">
+          {% if  section.settings.txtsecimg !=blank %}
+              <img loading="lazy" src={{ section.settings.txtsecimg | img_url:"master" }}>
+          {% else %}
+            {{ 'hero-apparel-1' | placeholder_svg_tag: 'placeholder-svg' }}
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}
+  {
+    "name": "Two-Text-Image",
+    "settings": [
+      {
+        "type":"range",
+        "min":0,
+        "max":100,
+        "unit":"px",
+        "label":"Top Spacing",
+        "id":"top-s",
+        "default":36
+      },
+      {
+        "type":"range",
+        "min":0,
+        "max":100,
+        "unit":"px",
+        "label":"Bottom Spacing",
+        "id":"bot-s",
+        "default":36
+      },
+      {
+        "type":"image_picker",
+        "label":"Add Image",
+        "id":"txtsecimg"
+      },
+      {
+        "type":"richtext",
+        "label":"Add left text",
+        "id":"lefttimg"
+      },
+      {
+        "type":"richtext",
+        "label":"Add right text",
+        "id":"righttimg"
+      }
+    ],
+    "presets":[
+      {
+        "name":"TWO TEXT IMAGE",
+        "category":"homepage"
+      }
+    ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

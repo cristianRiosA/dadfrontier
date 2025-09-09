@@ -1,0 +1,57 @@
+{%- if block.settings.color != 'rgba(0,0,0,0)' -%}
+  <style>
+    .product__title--{{block.id}} {
+        color: {{block.settings.color}};
+    }
+  </style>
+{%- endif -%}
+<style>
+  .prdtitl-nav {
+    display: flex;
+    justify-content: space-between;
+  }
+  .prdtitl-nav h1 {
+    font-family: 'Open Sans', sans-serif;
+    font-weight: 400;
+  }
+  @media screen and (max-width: 1076px) {
+    .prdtitl-nav {
+      display: flex;
+      gap: 8px;
+    }
+  }
+  @media screen and (max-width: 776px) {
+    .navnxtprv {
+      display: none !important;
+    }
+  }
+</style>
+<div class="prdtitl-nav">
+  <div class="prd-tit">
+    <h1
+      class="
+        h-reset product__title product__title--{{block.id}}
+        font__family--{{-block.settings.fontFamily}} font__size--{{-block.settings.fontSize}}
+         {% if block.settings.noMargin or noMargin %}margin__bottom--reduced{%endif-%}
+      "
+      {{ block.shopify_attributes }}
+    >
+      {{ product.title }}
+    </h1>
+  </div>
+  <div></div>
+
+  {% if section.settings.productNavigation %}
+    <div class="navnxtprv">
+      {% render 'block__product-page--next__prev' %}
+    </div>
+  {% endif %}
+</div>
+<div style="margin: 1rem 0;">
+  {% render 'product-entries', product: product %}
+</div>
+{% comment %}
+  {% blockdef %}
+
+  {% endblockdef %}
+{% endcomment %}

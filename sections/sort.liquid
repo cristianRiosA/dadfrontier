@@ -1,0 +1,53 @@
+<style>
+  .filter__dropdown.cstmfillterdrp{
+  border: 1px solid #0000001f;
+    padding: 6px 6px 6px 42px;
+    border-radius:3px;
+    
+  }
+  .filter__dropdown.cstmfillterdrp:before{
+    content:" ";
+   
+      position: absolute;
+    width: 40px;
+    height: 40px;
+    top: 0;
+    left: 0;
+    background: url(https://cdn.shopify.com/s/files/1/0819/6246/7627/files/filter.png?v=1695674345) 8px 8px no-repeat;
+    border-right: 1px solid #e5e5e5;
+    z-index: 1;
+  }
+  
+ .cstmfillterdrp .filter__icon{
+   top:3px;
+ }
+</style>
+<div class="max-width row">
+    <div class="col-12">
+        <div class="col-12 filter__bar">
+            {% comment %} <div id="removeFilters"></div> {% endcomment %}
+            <div class="filter__views">
+                <button class="filter__view hide-mobile view--active" onclick="BoosterTheme.ELEMENTS.toggleCollectionView('card', this);">{% render 'get-icon', icon: 'cardView'%}</button>
+                <button class="filter__view hide-mobile" onclick="BoosterTheme.ELEMENTS.toggleCollectionView('detail', this);">{% render 'get-icon', icon: 'detailView'%}</button>
+            </div>
+            <div class="filter__dropdown cstmfillterdrp">
+              <div class="beforefilter-drp">
+                <span></span>
+              </div>
+                <i class="filter__icon uil uil-angle-down"></i>
+                <select onchange="BoosterTheme.ELEMENTS.renderSort(this)" id="sort-by">
+                    {% for option in collection.sort_options %}
+                        <option {% if option.value == collection.sort_by %}selected{% endif %} value="{{ option.value }}">{{ option.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% schema %}
+{
+    "name": "Sort & Filter bar",
+    "settings": []
+}
+{% endschema %}

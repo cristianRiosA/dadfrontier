@@ -1,0 +1,202 @@
+<style>
+.image_bottom-text-main{
+  padding-top:{{section.settings.top-s}}px;
+  padding-bottom:{{section.settings.bot-s}}px;
+}  
+.image-bot-t-main{
+  padding:40px;
+ background: url(https://cdn.shopify.com/s/files/1/0819/6246/7627/files/vector4.svg?v=1695324400) no-repeat center center,linear-gradient(161.35deg,#1A1D23 38.5%,#1A1D23 87.38%);
+    background-size: cover;
+}
+.image-top-t-main {
+    display: flex;
+    flex-direction: column;
+}
+  .imgbt-h {
+    font-size: 38px;
+    font-weight: 500;
+    color: white;
+    font-family: 'emperasoft_vintage';
+        margin-bottom: 14px;
+}
+.img-bt-t {
+    display: flex;
+    flex-wrap: wrap;
+  width:100%;
+}
+
+.img-bt-t ul li{
+  width:50%;
+  position:relative;
+  color: white;
+    margin-bottom: 3px;
+    font-size: 16px;
+  padding-left:20px;
+}
+.img-bt-t ul {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    list-style: none;
+      line-height: 24px;
+  padding:0px;
+}
+.img-bt-t ul li::before{
+  content: "";
+    height: 10px;
+    width: 10px;
+    background: #f37020;
+    position: absolute;
+    left: 0px;
+   top:6px;
+  
+   
+}
+.img-btn-tbt {
+    margin-top: 20px;
+}
+.tbt-btn-bot{
+  border: none;
+    height: 50px;
+    width: 100%;
+    border-radius: 2px;
+    background: #f37020;
+    color: #fff;
+    font-family: 'Oswald', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: .02em;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-transform: uppercase;
+
+}
+  .top-t-img-tbt.desktop-h{
+    display:none;
+  }
+.tbt-btn-bot:hover{
+  opacity:0.7;
+  cursor:pointer;
+}
+@media screen and (max-width:900px){
+  .img-bt-t ul li{
+  width:100%;
+ 
+}
+  
+.image-bot-t-main{
+  padding:40px 20px;
+}
+}
+  {% if section.settings.img-mob-t != blank %}
+@media screen and (max-width:500px){
+  
+    .top-t-img-tbt.mobile-h{
+      display:none;
+    }
+  .top-t-img-tbt.desktop-h{
+    display:block;
+  }
+   
+}
+     {% endif %}
+</style>
+<div class="image_bottom-text-main">
+  <div class="main_bottom-image-wrap page-w-cstm">
+    <div class="image_bottom-t-main">
+     <a href="https://thedadfrontier.com/collections/all" ><div class="image-top-t-main">
+        <img loading="eager" class="top-t-img-tbt mobile-h" src="{{ section.settings.img-tbt-t | img_url:"1200x400"}}">
+        {% if section.settings.img-mob-t != blank %}
+          <img loading="eager" class="top-t-img-tbt desktop-h" src="{{ section.settings.img-mob-t | img_url:"900x1000"}}">
+          {% endif %}
+      </div></a>
+      <div class="image-bot-t-main">
+        <div class="imgbt-h">
+          {{ section.settings.btth-m }}
+        </div>
+        <div class="img-bt-t">
+          {{ section.settings.rich-tbtl }}
+        </div>
+         {% if section.settings.btnt-t !=blank %}
+        <div class="img-btn-tbt">
+         
+          <button href="{{ section.settings.btnurl }}" class="tbt-btn-bot">
+            {{ section.settings.btnt-t }}
+          </button>
+        
+        </div>
+         {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}
+  {
+    "name": "image_bottom-text",
+    "settings": [
+          {
+        "type":"range",
+        "min":0,
+        "max":100,
+        "unit":"px",
+        "label":"Top Spacing",
+        "id":"top-s",
+        "default":36
+      },
+      {
+        "type":"range",
+        "min":0,
+        "max":100,
+        "unit":"px",
+        "label":"Bottom Spacing",
+        "id":"bot-s",
+        "default":36
+      },
+      {
+        "type":"image_picker",
+        "label":"Add Image",
+        "id":"img-tbt-t"
+      },
+      {
+        "type":"image_picker",
+        "label":"Add Image for Mobile",
+        "id":"img-mob-t"
+      },
+      {
+        "type":"text",
+        "label":"Add Heading",
+        "id":"btth-m"
+      },
+      {
+        "type":"richtext",
+        "label":"Add text",
+        "id":"rich-tbtl"
+      },
+      {
+        "type":"url",
+        "label":"Add Button Url",
+        "id":"btnurl"
+      },
+      {
+        "type":"text",
+        "label":"Add Button text",
+        "id":"btnt-t"
+      }
+    ],
+    "presets":[
+      {
+        "name":"image_bottom-text",
+        "category":"homepage"
+      }
+    ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

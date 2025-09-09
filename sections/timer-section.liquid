@@ -1,0 +1,321 @@
+<style>
+.timer-main-{{ section.id }}{
+   width:100%;
+  padding-top:{{section.settings.top-s}}px;
+  padding-bottom:{{section.settings.bot-s}}px;
+  padding: 0px 20px;
+}
+.section_timer-main-wrap{
+  padding:20px;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    box-shadow: 0 4.31443px 14.3814px rgba(158,158,158,.1);
+    border-radius: 2px;
+}
+.timer-t h2 {
+    font-family: 'emperasoft_vintage';
+    color: #383535;
+    font-weight: 400;
+    font-size: 38px;
+    margin: 0px;
+    text-align: center;
+}
+.timer__main {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  margin-top: 8px;
+
+}
+  .timer-tiles {
+    display: flex;
+    gap: 8px;
+}
+.timer__main__sec{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+      margin: 0px 10px;
+}
+.timer-til{
+  font-size: 50px;
+    width: 64px;
+    height: 80px;
+     margin: 0 1px 3px;
+    font-family: 'emperasoft_vintage';
+    color:rgb(26 29 35 / 65%);
+    font-weight: 400;
+    line-height: 34px;
+    letter-spacing: 0;
+    text-align: center;
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(80,80,80,.08);
+    box-shadow: 0 4.31443px 14.3814px rgba(158,158,158,.1);
+    border-radius: 2px;
+}
+.timer-text{
+    font-family: 'emperasoft_vintage';
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0;
+    text-align: center;
+    text-transform: uppercase;
+    color: rgba(26,29,35,.5);
+}
+@media screen and (max-width:800px){
+  .timer-til{
+    width: 24px;
+    height: 38px;
+  font-size:23px;
+  color:#f17030;
+  }
+.timer-tiles{
+  gap:unset;
+}
+.timer-text{
+  font-size:12px;
+}
+.timer__main__sec{
+  margin:0px 4px;
+}
+.timer-t h2{
+  font-size:18px;
+}
+}
+</style>
+<div class="main-timer timer-main-{{ section.id }}">
+  <div class="page-w-cstm section_timer-main-wrap">
+    <div class="timer-m">
+      <div class="timer-t">
+        <h2>{{ section.settings.httimer }}</h2>
+      </div>
+      {% if section.settings.edsect != blank %}
+       <div class="timer__main" edtime-t={{ section.settings.edsect | replace :" ", "-" }}>
+         <div class="timer__main__sec timer__days">
+           <div class="timer-tiles days-t">
+             <div class="timer-til">
+               0
+             </div>
+             <div class="timer-til">
+               0
+             </div>
+           </div>
+           <div class="timer-text">
+             Days
+           </div>
+         </div>
+
+
+         <div class="timer__hours timer__main__sec">
+           <div class="timer-tiles hourst">
+             <div class="timer-til">
+               0
+             </div>
+             <div class="timer-til">
+               0
+             </div>
+           </div>
+           <div class="timer-text">
+             Hours
+           </div>
+         </div>
+
+
+         <div class="timer__mins timer__main__sec">
+           <div class="timer-tiles minst">
+             <div class="timer-til">
+               0
+             </div>
+             <div class="timer-til">
+               0
+             </div>
+           </div>
+           <div class="timer-text">
+             minutes
+           </div>
+         </div>
+
+
+         <div class="timer__sec timer__main__sec">
+           <div class="timer-tiles secst">
+             <div class="timer-til">
+               0
+             </div>
+             <div class="timer-til">
+               0
+             </div>
+           </div>
+           <div class="timer-text">
+            seconds
+           </div>
+         </div>
+       </div>
+        {% endif %}
+    </div>
+  </div>
+</div>
+{% schema %}
+  {
+    "name": "Timer Section",
+    "settings": [
+      {
+        "type":"range",
+        "min":0,
+        "max":100,
+        "unit":"px",
+        "label":"Top Spacing",
+        "id":"top-s",
+        "default":36
+      },
+      {
+        "type":"range",
+        "min":0,
+        "max":100,
+        "unit":"px",
+        "label":"Bottom Spacing",
+        "id":"bot-s",
+        "default":36
+      },
+      {
+        "type":"text",
+        "label":"Add Heading text",
+        "id":"httimer",
+        "default":"Sampel Heading"
+      },
+      {
+        "type":"text",
+        "label":"Add end time",
+        "id":"edsect",
+        "info":"please follow the formet: date month year hour:minute AM/PM | 30 september 2023 02:34 AM"
+      }
+    ],
+    "presets":[
+      {
+        "name":"Timer Section",
+        "category":"Home"
+      }
+    ]
+  }
+{% endschema %}
+
+{% stylesheet %}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}
+<script>
+  var enddtttt=document.querySelector(".timer__main").getAttribute("edtime-t");
+  var enddt=enddtttt.replace(/-/g, ' ');
+console.log(enddt);
+
+
+function cloc(){
+    const enddttt= new Date(enddt);
+    const nowtttt= new Date();
+   
+     const difftt= (enddttt - nowtttt) / 1000 ;
+     if (difftt < 0) return;
+    
+      const sedays= Math.floor(difftt/3600/24);
+      if (sedays < 10 ){
+        var zsedays="0"+sedays
+      }
+      else{
+        zsedays=sedays;
+      };
+      var zsedayss=zsedays.toString();
+      var sdarray=zsedayss.split ('');
+      var daytt=document.querySelector(".timer-tiles.days-t");
+     var darr=[];
+   for (var i = 0; i < sdarray.length; i++) {
+  darr.push('<div class="timer-til">' + sdarray[i] + '</div>');
+     }
+  const ndarr=darr.join(" ");
+    daytt.innerHTML=ndarr;
+   
+    
+     
+    
+      const sehours=Math.floor(difftt/3600)%24;
+      if (sehours < 10 ){
+        var zsehours="0"+sehours
+      }
+      else{
+        zsehours=sehours;
+      };
+
+    var zsehourss=zsehours.toString();
+      var sharray=zsehourss.split ('');
+    
+      var hourtt=document.querySelector(".timer-tiles.hourst");
+   var hrrr = [];
+for (var j = 0; j < sharray.length; j++) {
+  hrrr.push('<div class="timer-til">' + sharray[j] + '</div>');
+}
+   const nhourtt=hrrr.join(" ");
+     hourtt.innerHTML=nhourtt;
+
+
+
+  
+     
+      const seminu=Math.floor(difftt/60) % 60;
+      if (seminu < 10 ){
+        var zsemins="0"+seminu
+      }
+      else{
+        zsemins=seminu;
+      };
+
+
+
+   var zminss=zsemins.toString();
+      var smarray=zminss.split ('');
+      var mintt=document.querySelector(".timer-tiles.minst");
+     
+  var minnnn = [];
+for (var k = 0; k < smarray.length; k++) {
+  minnnn.push('<div class="timer-til">' + smarray[k] + '</div>');
+}
+  const nminnn=minnnn.join(" ");
+mintt.innerHTML=nminnn;
+
+  
+    
+      const sesecs=Math.floor(difftt) % 60;
+      if (sesecs < 10 ){
+        var zsesecs="0"+sesecs
+      }
+      else{
+        zsesecs=sesecs;
+      };
+
+
+
+   var zsesecss=zsesecs.toString();
+      var ssearray=zsesecss.split ('');
+      var sectt=document.querySelector(".timer-tiles.secst");
+     
+     var secccc = [];
+for (var l = 0; l < ssearray.length; l++) {
+  secccc.push('<div class="timer-til">' + ssearray[l] + '</div>');
+}
+  nsecc=secccc.join(" ");
+sectt.innerHTML=nsecc;
+
+   
+    }
+
+cloc();
+
+setInterval(()=>{
+    cloc();
+},1000);
+</script>
